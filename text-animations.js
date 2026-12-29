@@ -14,8 +14,7 @@ if ('IntersectionObserver' in window && !prefersReducedMotion) {
   });
 
   textRevealElements.forEach((element, index) => {
-    element.classList.add('text-reveal');
-    element.style.setProperty('--text-reveal-delay', `${(index % 4) * 120}ms`);
+    element.classList.add('text-reveal', `text-reveal-delay-${index % 4}`);
     textRevealObserver.observe(element);
   });
 }

@@ -1,5 +1,20 @@
 const contactForm = document.querySelector('#contact-form');
-const contactFields = Array.from(contactForm.querySelectorAll('[name]'));
+const contactFields = Array.from(contactForm.querySelectorAll('[required]'));
+const formStatus = document.querySelector('#form-status');
+const submitButton = contactForm.querySelector('button[type="submit"]');
+let formStatusKey = '';
+let formStatusClass = '';
+
+function setFormStatus(messageKey, className = '') {
+  formStatusKey = messageKey;
+  formStatusClass = className;
+  formStatus.textContent = translations[document.documentElement.lang][messageKey];
+  formStatus.classList.remove('text-primary', 'text-success', 'text-danger');
+
+  if (formStatusClass) {
+    formStatus.classList.add(formStatusClass);
+  }
+}
 
 function validateField(field) {
   const messages = translations[document.documentElement.lang];
@@ -49,10 +64,14 @@ document.querySelector('#language-toggle').addEventListener('click', () => {
         validateField(field);
       }
     });
+
+    if (formStatusKey) {
+      setFormStatus(formStatusKey, formStatusClass);
+    }
   });
 });
 
-contactForm.addEventListener('submit', (event) => {
+contactForm.addEventListener('submit', async (event) => {
   event.preventDefault();
 
   const invalidField = contactFields.find((field) => !validateField(field));
@@ -61,15 +80,39 @@ contactForm.addEventListener('submit', (event) => {
     return;
   }
 
-  const formData = new FormData(contactForm);
-  const isEnglish = document.documentElement.lang === 'en';
-  const subject = isEnglish ? 'Portfolio contact' : 'Contact depuis le portfolio';
-  const body = [
-    `${isEnglish ? 'Name' : 'Nom'}: ${formData.get('name').toString().trim()}`,
-    `Email: ${formData.get('email').toString().trim()}`,
-    '',
-    formData.get('message').toString().trim()
-  ].join('\n');
+  submitButton.disabled = true;
+  setFormStatus('form-sending', 'text-primary');
 
-  window.location.href = `mailto:tobossikevin@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  try {
+    const response = await fetch('/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded'
+      },
+      body: new URLSearchParams(new FormData(contactForm)).toString()
+    });
+
+    if (response.status === 429) {
+      setFormStatus('form-rate-limit', 'text-danger');
+      return;
+    }
+
+    if (!response.ok) {
+      throw new Error(`Contact form submission failed with status ${response.status}`);
+    }
+
+    contactForm.reset();
+    contactFields.forEach((field) => {
+      field.setCustomValidity('');
+      field.setAttribute('aria-invalid', 'false');
+      field.classList.remove('is-invalid');
+      document.getElementById(`${field.name}-error`).textContent = '';
+    });
+    setFormStatus('form-success', 'text-success');
+  } catch (error) {
+    console.error('Contact form submission failed.', error);
+    setFormStatus('form-error', 'text-danger');
+  } finally {
+    submitButton.disabled = false;
+  }
 });
