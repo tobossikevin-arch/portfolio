@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kevin Tobossi — Développeur Web Junior</title>
+  <!-- Bootstrap 5 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Police Inter -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BARRE DE NAVIGATION -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#accueil">Kevin<span class="text-primary">.</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+          <li class="nav-item"><a class="nav-link" href="#apropos" data-i18n="nav-about">À propos</a></li>
+          <li class="nav-item"><a class="nav-link" href="#projets" data-i18n="nav-projects">Projets</a></li>
+          <li class="nav-item"><a class="nav-link" href="#competences" data-i18n="nav-skills">Compétences</a></li>
+          <li class="nav-item">
+            <button type="button" class="btn btn-outline-light btn-sm language-toggle" id="language-toggle" data-active-language="fr" aria-label="Passer en anglais">
+              <span data-language-option="fr">FR</span><span class="language-divider" aria-hidden="true"> / </span><span data-language-option="en">EN</span>
+            </button>
+          </li>
+          <li class="nav-item"><a class="nav-link btn btn-primary btn-sm text-white px-3 ms-lg-2" href="#contact" data-i18n="nav-contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 1. ACCROCHE (HERO) -->
+  <header id="accueil" class="hero-section d-flex align-items-center">
+    <div class="container text-center text-lg-start">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <span class="badge bg-primary-subtle text-primary mb-3 px-3 py-2" data-i18n="hero-badge">Développeur Web Junior · Bilingue FR / EN</span>
+          <h1 class="display-4 fw-bold mb-3"><span data-i18n="hero-greeting">Salut, moi c'est </span><span class="text-primary">Kévin TOBOSSI</span></h1>
+          <p class="lead text-secondary mb-4">
+            <span data-i18n="hero-summary-before">Connu sous le pseudonyme de </span><strong>Kelveen Wilson</strong><span data-i18n="hero-summary-after">. Je conçois des sites et applications web clairs, responsives et utiles avec HTML5, CSS3, Bootstrap, JavaScript, PHP et MySQL.</span>
+          </p>
+          <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
+            <a href="#projets" class="btn btn-primary btn-lg px-4" data-i18n="hero-projects">Voir mes projets</a>
+            <a href="#contact" class="btn btn-outline-dark btn-lg px-4" data-i18n="hero-contact">Me contacter</a>
+          </div>
+        </div>
+        <div class="col-lg-5 text-center">
+          <div class="avatar-placeholder mx-auto">
+            <img class="avatar-image" src="Assets/WhatsApp%20Image%202026-12-25%20at%2013.09.37.jpeg" alt="Portrait de Kévin Tobossi">
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. À PROPOS -->
+  <section id="apropos" class="py-5 bg-light">
+    <div class="container py-3">
+      <h2 class="fw-bold mb-4" data-i18n="about-title">À propos</h2>
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <p class="text-secondary fs-5">
+            <span data-i18n="about-bio-before">Titulaire d'une </span><strong data-i18n="about-degree">licence d'anglais</strong><span data-i18n="about-bio-middle"> et en formation de développement web à l'</span><strong>IMA</strong><span data-i18n="about-bio-after"> (Cotonou), j'allie sens de l'organisation, clarté de communication et bases solides en conception web et modélisation de bases de données (Merise).</span>
+          </p>
+          <p class="text-secondary">
+            <span data-i18n="about-objective">Mon objectif : transformer des besoins concrets en interfaces propres, rapides à prendre en main sur ordinateur comme sur téléphone.</span>
+          </p>
+        </div>
+        <div class="col-lg-4">
+          <div class="card border-0 shadow-sm p-3">
+            <ul class="list-unstyled mb-0 small">
+              <li class="mb-2"><strong data-i18n="fact-location">Basé à :</strong> <span data-i18n="fact-location-value">Cotonou, Bénin</span></li>
+              <li class="mb-2"><strong data-i18n="fact-languages">Langues :</strong> <span data-i18n="fact-language-list">Français, Anglais</span></li>
+              <li class="mb-0"><strong data-i18n="fact-availability">Disponibilité :</strong> <span data-i18n="fact-availability-value">Stages, missions & projets</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. PROJETS -->
+  <section id="projets" class="py-5">
+    <div class="container py-3">
+      <div class="d-flex justify-content-between align-items-end mb-4">
+        <div>
+          <h2 class="fw-bold mb-1" data-i18n="projects-title">Projets phares</h2>
+          <p class="text-secondary mb-0" data-i18n="projects-subtitle">Quelques réalisations académiques et pratiques.</p>
+        </div>
+      </div>
+
+      <div class="row g-4">
+        <!-- Projet 1 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm project-card">
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-dark-subtle text-dark align-self-start mb-2">Full-Stack · PHP / MySQL</span>
+              <h5 class="card-title fw-bold">LE CUSTO BARBU</h5>
+              <p class="card-text text-secondary small flex-grow-1">
+                <span data-i18n="project-restaurant">Plateforme web de promotion et de gestion de restaurant : maquettes Figma, modélisation de base de données et interface de gestion.</span>
+              </p>
+              <a href="custo-barbue.html" class="btn btn-outline-primary btn-sm mt-2" data-i18n="project-learn-more">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projet 2 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm project-card">
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-dark-subtle text-dark align-self-start mb-2">Full-Stack · Merise</span>
+              <h5 class="card-title fw-bold">YAS BLOSSOM BAKERY (YBB)</h5>
+              <p class="card-text text-secondary small flex-grow-1">
+                <span data-i18n="project-bakery">Conception et réalisation d'une plateforme web pour la promotion et la gestion d'une pâtisserie (MCD/MLD, backend PHP/MySQL).</span>
+              </p>
+              <a href="yas-blossom-bakery.html" class="btn btn-outline-primary btn-sm mt-2" data-i18n="project-learn-more">En savoir plus</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Projet 3 -->
+        <div class="col-md-6 col-lg-4">
+          <div class="card h-100 border-0 shadow-sm project-card">
+            <div class="card-body d-flex flex-column">
+              <span class="badge bg-dark-subtle text-dark align-self-start mb-2">Front-end · HTML / CSS</span>
+              <h5 class="card-title fw-bold" data-i18n="project-real-estate-title">Vitrine Agence Immobilière</h5>
+              <p class="card-text text-secondary small flex-grow-1">
+                <span data-i18n="project-real-estate">Site promotionnel one-page responsive conçu en HTML5 et CSS3, pensé pour mettre en valeur les biens et faciliter la prise de contact.</span>
+              </p>
+              <a href="vitrine-agence-immobiliere.html" class="btn btn-outline-primary btn-sm mt-2" data-i18n="project-details">Voir les détails</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. COMPÉTENCES -->
+  <section id="competences" class="py-5 bg-light">
+    <div class="container py-3">
+      <h2 class="fw-bold mb-4" data-i18n="skills-title">Compétences</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 p-4">
+            <h6 class="fw-bold text-primary text-uppercase mb-3">Front-end</h6>
+            <p class="text-secondary small mb-0" data-i18n="skills-frontend">HTML5, CSS3, Bootstrap 5, JavaScript, design responsive mobile-first.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 p-4">
+            <h6 class="fw-bold text-primary text-uppercase mb-3" data-i18n="skills-backend-title">Back-end & Données</h6>
+            <p class="text-secondary small mb-0" data-i18n="skills-backend">PHP, SQL, MySQL (phpMyAdmin), modélisation Merise (MCD / MLD).</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card border-0 shadow-sm h-100 p-4">
+            <h6 class="fw-bold text-primary text-uppercase mb-3" data-i18n="skills-tools-title">Outils & Langues</h6>
+            <p class="text-secondary small mb-0" data-i18n="skills-tools">VS Code, Figma, XAMPP, JMerise, Microsoft Office · Français & Anglais.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CONTACT -->
+  <section id="contact" class="py-5">
+    <div class="container py-3">
+      <div class="row justify-content-center">
+        <div class="col-lg-7">
+          <h2 class="fw-bold text-center mb-2" data-i18n="contact-title">Me contacter</h2>
+          <p class="text-secondary text-center mb-4" data-i18n="contact-subtitle">Un projet, un stage ou une question ? Envoie-moi un message.</p>
+          <p class="text-center mb-4"><a class="contact-email" href="mailto:tobossikevin@gmail.com">tobossikevin@gmail.com</a></p>
+          <form id="contact-form" class="card border-0 shadow-sm p-4" novalidate>
+            <div class="mb-3">
+              <label for="nom" class="form-label" data-i18n="form-name">Nom complet</label>
+              <input type="text" class="form-control" id="nom" name="name" placeholder="Ton nom" data-i18n-placeholder="placeholder-name" aria-describedby="name-error" aria-invalid="false" maxlength="80" required>
+              <div class="invalid-feedback" id="name-error" aria-live="polite"></div>
+            </div>
+            <div class="mb-3">
+              <label for="email" class="form-label" data-i18n="form-email">Email</label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="exemple@email.com" data-i18n-placeholder="placeholder-email" aria-describedby="email-error" aria-invalid="false" maxlength="254" required>
+              <div class="invalid-feedback" id="email-error" aria-live="polite"></div>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label" data-i18n="form-message">Message</label>
+              <textarea class="form-control" id="message" name="message" rows="4" placeholder="Décris brièvement ton besoin..." data-i18n-placeholder="placeholder-message" aria-describedby="message-error" aria-invalid="false" minlength="15" maxlength="2000" required></textarea>
+              <div class="invalid-feedback" id="message-error" aria-live="polite"></div>
+            </div>
+            <button type="submit" class="btn btn-primary w-100" data-i18n="form-submit">Envoyer le message</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PIED DE PAGE -->
+  <footer class="bg-dark text-secondary py-4 text-center small">
+    <div class="container">
+      <span data-i18n="footer">© 2026 Kévin TOBOSSI (Kelveen Wilson) · </span>
+    </div>
+  </footer>
+
+  <a class="facebook-float" href="https://www.facebook.com/profile.php?id=61594270679844" target="_blank" rel="noopener noreferrer" aria-label="Visiter la page Facebook de Kévin" data-i18n-aria-label="facebook-aria">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.6 1.6-1.6h1.7V3.8c-.3 0-1.4-.1-2.7-.1-2.7 0-4.5 1.6-4.5 4.7V10H7v3h2.6v8h3.9z" fill="currentColor"/>
+    </svg>
+    <span>Facebook</span>
+  </a>
+  <a class="whatsapp-float" href="https://wa.me/2290195270006" target="_blank" rel="noopener noreferrer" aria-label="Contacter Kévin sur WhatsApp" data-i18n-aria-label="whatsapp-aria">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.198-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.372-.025-.521-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.064 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.262.489 1.693.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.999-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.002-5.45 4.436-9.884 9.889-9.884a9.83 9.83 0 0 1 6.988 2.897 9.83 9.83 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.887 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.946L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z" fill="currentColor"/>
+    </svg>
+    <span data-i18n="whatsapp-label">WhatsApp</span>
+  </a>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="language.js"></script>
+  <script src="contact-form.js"></script>
+  <script src="text-animations.js"></script>
+</body>
+</html>
